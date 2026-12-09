@@ -1,23 +1,32 @@
-# photon-forge
+<h1 align="center">photon-forge</h1>
+
+<p align="center">
+  <sub><b>Causal Hierarchical PHOTON Retrofit Toolkit</b> — compress the middle 60–75% Core of pretrained Transformer &amp; MoE models to coarse rate <code>T / C</code> while preserving exact long-context retrieval</sub>
+  <br><br>
+  <a href="OVERLAY_SPEC.md"><img src="https://img.shields.io/badge/Overlay%20Spec-photon__v1-D97706?style=for-the-badge" alt="Overlay Spec photon_v1" height="26" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-2563EB?style=for-the-badge" alt="Apache-2.0" height="26" /></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge" alt="Python 3.10+" height="26" />
+</p>
+
+<p align="center">
+  <img src=".github/photon-forge-hero.jpg" alt="photon-forge — Causal Hierarchical PHOTON Retrofit Toolkit" width="100%" />
+</p>
 
 Model-agnostic PyTorch toolkit for retrofitting **strictly causal hierarchical PHOTON** (coarse-rate Core compression + zero-lag Prelude skip + quantization-safe runtime LoRA) onto pretrained Transformer and Mixture-of-Experts language models.
 
-## Why?
+## Architecture
 
-Running the middle 60–75% of a deep or looped Transformer at coarse chunk resolution `T / C` (`C = 2` or `C = 4`) cuts both compute and **lossless BF16 KV cache** by `1.5×–2.0×` without quantizing KV or pretraining from scratch:
+Running the middle 60–75% of a deep or looped Transformer at coarse chunk resolution `T / C` (`C = 2` or `C = 4`) cuts both compute and **lossless BF16 KV cache** by `1.5×–2.0×` without quantizing KV or pretraining from scratch. Adding an **exact zero-lag Prelude skip** (`pre_h[t]`) around the coarse Core preserves exact token-level copying (needles, JSON keys, code syntax) out to `232K+` tokens:
 
-```
-Tokens (rate T)
-  └─► Prelude (first ~15–20% layers, rate T) ───────────┐  zero-lag Prelude skip
-        │                                                │  (preserves exact needle/syntax copy)
-        ▼                                                ▼
-   ContextChunker (C -> 1, causal)              ContextConverter (1 -> C, causal)
-        │                                                ▲
-        ▼                                                │
-   Core (middle ~60–75% layers, rate T / C) ─────────────┘  shifted by 1 chunk (bos for t < C)
-        │  (separate T/C paged KV cache!)
-        └─► Coda (last ~15–20% layers, rate T) ─► LM Head
-```
+<p align="center">
+  <img src=".github/photon-architecture.png" alt="Causal Hierarchical PHOTON Architecture" width="100%" />
+</p>
+
+## End-to-End Retrofit Pipeline
+
+<p align="center">
+  <img src=".github/photon-pipeline.png" alt="photon-forge Retrofit Pipeline" width="100%" />
+</p>
 
 ## Key Components
 
