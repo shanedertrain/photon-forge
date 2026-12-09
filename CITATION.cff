@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use photon-forge in your work, please cite it alongside the PHOTON paper (arXiv:2512.20687)."
+title: "photon-forge: Model-Agnostic Causal Hierarchical PHOTON Retrofit Toolkit"
+version: 0.1.0
+date-released: 2026-12-09
+license: Apache-2.0
+authors:
+  - family-names: Basham
+    given-names: Cameron
+references:
+  - type: article
+    title: "PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language Generation"
+    authors:
+      - family-names: Ichikawa
+        given-names: Yuma
+      - family-names: Takagi
+        given-names: Naoya
+      - family-names: Nakagawa
+        given-names: Takumi
+      - family-names: Kanazawa
+        given-names: Yuzi
+      - family-names: Sakai
+        given-names: Akira
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2512.20687"

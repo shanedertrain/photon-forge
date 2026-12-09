@@ -60,3 +60,23 @@ photon-forge merge-bf16 --base-model /path/to/bf16 --ckpt final.pt \
 # 5. Live 34-test eval against any OpenAI-compatible serving endpoint
 photon-forge eval --url http://127.0.0.1:8000 --model my-model --tag run1 --out eval.json
 ```
+
+## Credits & Acknowledgments
+
+`photon-forge` builds directly on research papers, architectures, and open-source engineering from the following authors and organizations:
+
+- **Fujitsu Research — PHOTON** ([arXiv:2512.20687](https://arxiv.org/abs/2512.20687)): Yuma Ichikawa, Naoya Takagi, Takumi Nakagawa, Yuzi Kanazawa, and Akira Sakai, *"PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language Generation."* The hierarchical coarse-rate Core (`ContextChunker` / `ContextConverter`) design in `photon-forge` is directly inspired by PHOTON, adapted here for post-training retrofitting with an exact zero-lag Prelude skip and standalone quantization-safe runtime LoRA.
+- **Thinking Machines Lab** ([Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini)): Looped-core MoE architecture, Attention Residuals (AttnRes), native NVFP4/MXFP8 release, and DSpark speculative decoding work that motivated the `Inkling2LoopAdapter`.
+- **Inco AI** ([Inkling-2-Mini-DFlash2](https://huggingface.co/incoai/Inkling-2-Mini-DFlash2)): DFlash2 parallel speculative drafter architecture and lossless verification ecosystem.
+- **Morrowmake** ([`fitq`](https://github.com/Morrowmake/fitq), [`TensorFold`](https://github.com/Morrowmake/TensorFold), [`vllm-cmp170hx`](https://github.com/Morrowmake/vllm-cmp170hx)): FITQ open trellis quantization format and converter, on-policy self-calibration conventions, and open Ampere (`sm_80`) inference tooling.
+- **Mia's AI Lab (`@MiaAI_lab`)** ([MiaAI-Lab](https://github.com/MiaAI-Lab)): Multi-concurrency decode/prefill evaluation methodology and benchmark conventions.
+- **Foundational Methods:**
+  - **LoRA:** Edward J. Hu et al., *"LoRA: Low-Rank Adaptation of Large Language Models"* ([arXiv:2106.09685](https://arxiv.org/abs/2106.09685))
+  - **Speculative Decoding:** Yaniv Leviathan, Matan Kalman, Yossi Matias ([arXiv:2211.17192](https://arxiv.org/abs/2211.17192)) and Charlie Chen et al. ([arXiv:2302.01318](https://arxiv.org/abs/2302.01318))
+  - **SWA & Model Soups:** Pavel Izmailov et al. ([arXiv:1803.05407](https://arxiv.org/abs/1803.05407)) and Mitchell Wortsman et al. ([arXiv:2203.05482](https://arxiv.org/abs/2203.05482))
+- **Ecosystem:** PyTorch, Hugging Face `transformers`, and `safetensors`.
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+

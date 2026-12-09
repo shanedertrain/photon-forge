@@ -1,0 +1,16 @@
+photon-forge
+Copyright 2026 Cameron Basham
+
+This product is licensed under the Apache License, Version 2.0.
+
+This toolkit builds upon ideas, architectures, and open specifications from:
+- PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient
+  Language Generation (Yuma Ichikawa, Naoya Takagi, Takumi Nakagawa, Yuzi Kanazawa,
+  Akira Sakai, Fujitsu Research, arXiv:2512.20687).
+- Thinking Machines Lab (Inkling-2-Mini looped-core MoE & Attention Residuals).
+- Inco AI (DFlash2 parallel speculative decoding).
+- Morrowmake (FITQ open weight-compression specification & converter, TensorFold).
+- Mia's AI Lab (@MiaAI_lab, multi-concurrency serving benchmark conventions).
+- Foundational methods: LoRA (Hu et al., arXiv:2106.09685), Speculative Decoding
+  (Leviathan et al., arXiv:2211.17192; Chen et al., arXiv:2302.01318),
+  SWA (Izmailov et al., arXiv:1803.05407), Model Soups (Wortsman et al., arXiv:2203.05482).
