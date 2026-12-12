@@ -13,8 +13,15 @@
 | `photon_forge/train/` | `losses.py` (memory-chunked full-vocab KL + hidden cosine + CE), `distill.py` (DDP trainer with `--freeze-backbone`) |
 | `photon_forge/export/` | `overlay.py` (BF16 / `int8_rowwise` exporter + SHA-256 verifier), `merge_bf16.py` (offline BF16 merger for FITQ/FP8/GGUF) |
 | `photon_forge/eval/` | `live_suite.py` (34-test OpenAI live eval), `parity.py` (PyTorch vs engine step-0 top-k logprob checker) |
+| `photon_forge/wise_ft.py` | FP32 `WiSE-FT` weight-space ensembling (`wise_blend_safetensors` / `photon-forge wise-blend`) for lossless `DFlash2` / PHOTON drafters |
+| `recipes/dflash2_wise_ft/` | Production 4-tap on-policy `DFlash2 5L B=16` + `70/30 WiSE-FT` recipe (`WiSE70-BF16`) |
 | `OVERLAY_SPEC.md` | Frozen binary/JSON contract between `photon-forge` and any serving engine |
-| `tests/` | Unit + end-to-end `pytest` suite (`16` tests, CPU-runnable in ~6 s) |
+| `tests/` | Unit + end-to-end `pytest` suite (`18` tests, CPU-runnable in ~6 s) |
+
+## Track Selection Rule (Read First)
+
+- **Production coding / reasoning workloads (lossless required):** Choose **Track A** (`Target-Anchored PHOTON C=8` drafter KV compression in `inkling-cmp-engine`, and/or 4-tap on-policy `DFlash2 B=16` + `photon-forge wise-blend --alpha 0.70`). Target weights are never modified and coding accuracy stays 100% lossless (`Easy-54` `54/54`, `CORE6` `5/6`).
+- **Research Core compression (lossy `C=2` / `C=4` Core retrofit):** Choose **Track B** below. Empirical testing on `Inkling-2-Mini` (`C=2 v2`) showed that passing `32/34` micro-tests (`18/18` single-needle `4K-232K`, `3/3` multi-needle, `6/6` math) did **not** prevent multi-turn coding regression (`41/54` `Easy-54`, `0/6` `CORE6`). **Always gate Track B retrofits on a multi-turn tool-using coding benchmark (`Easy-54` / `CORE6`) before recommending for production.**
 
 ## Standard Workflow (Pointing `photon-forge` at a New Model & Engine)
 

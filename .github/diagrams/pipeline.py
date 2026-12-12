@@ -1,89 +1,91 @@
-"""open-diagram script: photon-forge end-to-end retrofit, export, and serving pipeline."""
+"""open-diagram script: photon-forge dual-track pipeline (Lossless Drafters + Causal Core Retrofit)."""
 from open_diagram import Diagram, Note, Panel, Tiles
 from od_themes import dark
 
 
 def build():
     d = Diagram(
-        "photon-forge Retrofit Pipeline",
-        subtitle="Model-agnostic distillation from frozen pretrained weights to verified engine overlays or FITQ/FP8 BF16 checkpoints",
+        "photon-forge Dual-Track Pipeline",
+        subtitle="Track A: Production 100% lossless drafters (PHOTON-C8 & DFlash2 B=16 + WiSE-FT)  |  Track B: Causal hierarchical Core retrofit research",
         note=Note(
-            "Clean Boundary",
-            "photon-forge produces frozen artifacts (OVERLAY_SPEC.md); serving engines consume them with zero Python dependency.",
+            "Empirical Rule",
+            "Always gate Track B Core retrofits on multi-turn tool-using coding suites (Easy-54 / CORE6), not only micro-needle tests. Use Track A when coding accuracy must stay 100% lossless.",
         ),
         theme=dark(),
     )
 
-    (model, data), (gate, train), (overlay, merge), (serve, evalp) = d.columns(
+    (src, corp), (tr_a, tr_b), (art_a, art_b), (eng, gate) = d.columns(
         [
             [
                 Panel(
-                    "Pretrained Model",
-                    Tiles(["HFTransformerAdapter", "Inkling2LoopAdapter"], cols=1),
+                    "Target Model",
+                    Tiles(["HFTransformerAdapter", "Inkling2LoopAdapter", "4-tap target features"], cols=1),
                     sub="Frozen base weights",
                     tone="neutral",
                 ),
                 Panel(
                     "On-Policy Corpus",
-                    Tiles(["gen-code (152 specs)", "Buried-needle 4K-16K", "Teacher tap3.bf16"], cols=1),
-                    sub="Eval-disjoint",
+                    Tiles(["gen-code (152 specs)", "General + reasoning", "Buried-needle 4K-16K"], cols=1),
+                    sub="Eval-disjoint traces",
                     tone="neutral",
                 ),
             ],
             [
                 Panel(
-                    "4-Way Exactness Gate",
-                    Tiles(["0 future grad check", "Full == Chunk == 1-tok", "Spec rollback parity"], cols=1),
-                    sub="Mandatory pre-train",
+                    "Track A: Lossless Drafters",
+                    Tiles(["Target-Anchored PHOTON C=8", "DFlash2 5L B=16 on-policy", "WiSE-FT 70/30 blend"], cols=1),
+                    sub="Zero target weight change",
                     tone="accent",
                 ),
                 Panel(
-                    "DDP Distillation",
-                    Tiles(["Full-vocab KL + CE", "--freeze-backbone", "SWA & 2-tier scale"], cols=1),
-                    sub="Runtime MoE/dense LoRA",
+                    "Track B: Core Retrofit",
+                    Tiles(["4-way exactness gate", "Full-vocab KL + CE DDP", "Runtime LoRA + SWA soup"], cols=1),
+                    sub="Research (C=2 / C=4 Core)",
                 ),
             ],
             [
                 Panel(
-                    "Engine Overlay",
-                    Tiles(["photon_overlay.safetensors", "BF16 or INT8 LoRA", "SHA-256 verified"], cols=1),
-                    sub="No base weight edits",
+                    "Drafter Checkpoints",
+                    Tiles(["WiSE70-BF16 (B=16, 945 MB)", "PHOTON-C8 (8x smaller KV)", "Verified SHA-256"], cols=1),
+                    sub="Production-ready",
                     tone="accent",
                 ),
                 Panel(
-                    "Offline BF16 Merge",
-                    Tiles(["W + (B @ A) * scale", "Zero LoRA runtime tax", "FITQ / FP8 / GGUF"], cols=1),
-                    sub="Clean HF BF16 folder",
+                    "Overlay / BF16 Merge",
+                    Tiles(["photon_overlay.safetensors", "merge-bf16 for FITQ/FP8", "OVERLAY_SPEC.md"], cols=1),
+                    sub="Engine-agnostic contract",
                 ),
             ],
             [
                 Panel(
-                    "Inference Engines",
-                    Tiles(["inkling-cmp-engine", "vLLM / SGLang plugin", "Lossless spec verify"], cols=1),
-                    sub="CUDA / Rust runtime",
+                    "Serving Engines",
+                    Tiles(["inkling-cmp-engine (Rust)", "TensorFold + FITQ v1.0.3", "Exact Leviathan verify"], cols=1),
+                    sub="Zero Python at serve time",
                     tone="neutral",
                 ),
                 Panel(
-                    "Live Verification",
-                    Tiles(["34-test OpenAI suite", "4K-232K needle check", "Logprob parity gate"], cols=1),
-                    sub="Zero silent drift",
+                    "Quality & Parity Gates",
+                    Tiles(["Easy-54 & CORE6 coding", "4K-232K needle + logprob", "0/9,600 greedy diff"], cols=1),
+                    sub="Mandatory before ship",
                     tone="neutral",
                 ),
             ],
         ],
         gap=84,
-        row_gap=44,
+        row_gap=104,
         valign="top",
     )
 
-    d.group("Artifact Contract", [overlay, merge], sub="OVERLAY_SPEC.md")
+    d.group("Track A · Production Lossless", [tr_a, art_a], sub="54/54 Easy-54 · 5/6 CORE6")
+    d.group("Track B · Research Core Retrofit", [tr_b, art_b], sub="OVERLAY_SPEC.md")
 
-    d.link(model, gate)
-    d.link(data, train)
-    d.link(gate, train, start="bottom", end="top")
-    d.link(train, overlay)
-    d.link(train, merge)
-    d.link(overlay, serve)
-    d.link(merge, serve)
-    d.link(serve, evalp, start="bottom", end="top")
+    d.link(src, tr_a)
+    d.link(corp, tr_a)
+    d.link(src, tr_b)
+    d.link(corp, tr_b)
+    d.link(tr_a, art_a)
+    d.link(tr_b, art_b)
+    d.link(art_a, eng)
+    d.link(art_b, eng)
+    d.link(eng, gate, start="bottom", end="top")
     return d

@@ -100,6 +100,22 @@ def _cmd_gen_code(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_wise_blend(args: argparse.Namespace) -> int:
+    from photon_forge.wise_ft import wise_blend_safetensors
+
+    rep = wise_blend_safetensors(
+        base_dir=args.base_dir,
+        finetuned_dir=args.finetuned_dir,
+        out_dir=args.out_dir,
+        alpha=args.alpha,
+        weights_name=args.weights_name,
+        block_size=args.block_size,
+        dtype=args.dtype,
+    )
+    print(json.dumps(rep, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="photon-forge", description="Causal hierarchical PHOTON retrofit toolkit")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -154,6 +170,16 @@ def main(argv: list[str] | None = None) -> int:
     p_gc.add_argument("--temp", type=float, default=0.35)
     p_gc.add_argument("--out", required=True)
     p_gc.set_defaults(func=_cmd_gen_code)
+
+    p_wb = sub.add_parser("wise-blend", help="WiSE-FT weight-space blend of two safetensors drafters (alpha*ft + (1-alpha)*base)")
+    p_wb.add_argument("--base-dir", required=True)
+    p_wb.add_argument("--finetuned-dir", required=True)
+    p_wb.add_argument("--out-dir", required=True)
+    p_wb.add_argument("--alpha", type=float, default=0.70)
+    p_wb.add_argument("--weights-name", default="model.safetensors")
+    p_wb.add_argument("--block-size", type=int, default=None)
+    p_wb.add_argument("--dtype", choices=["bfloat16", "float16", "float32"], default="bfloat16")
+    p_wb.set_defaults(func=_cmd_wise_blend)
 
     args = ap.parse_args(argv)
     return int(args.func(args))

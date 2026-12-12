@@ -9,8 +9,19 @@ This toolkit builds upon ideas, architectures, and open specifications from:
   Akira Sakai, Fujitsu Research, arXiv:2512.20687).
 - Thinking Machines Lab (Inkling-2-Mini looped-core MoE & Attention Residuals).
 - Inco AI (DFlash2 parallel speculative decoding).
-- Morrowmake (FITQ open weight-compression specification & converter, TensorFold).
+- Morrowmake (FITQ open weight-compression specification & v1.0.3 converter,
+  Inkling-2-Mini-CMP-170HX-TensorFold, vllm-cmp170hx).
+- Ash Hart (ashhart) and TensorFold contributors (TensorFold native Zig + CUDA
+  inference engine, FITQ kernel integration, and DFlash2 CUDA/Metal runtime).
+- lotar (lotar/inkling-2-mini-rtx, Easy-54 and CORE6 multi-turn coding-agent
+  evaluation methodology).
 - Mia's AI Lab (@MiaAI_lab, multi-concurrency serving benchmark conventions).
-- Foundational methods: LoRA (Hu et al., arXiv:2106.09685), Speculative Decoding
-  (Leviathan et al., arXiv:2211.17192; Chen et al., arXiv:2302.01318),
-  SWA (Izmailov et al., arXiv:1803.05407), Model Soups (Wortsman et al., arXiv:2203.05482).
+- 0xSero and Sybil Solutions (inference-optimisation-skill roofline & A/B methodology).
+- Open-source Ampere/CMP 170HX inference & unlock community: satellitedown
+  (ingine, fngine, Cinference), Neroued (NInfer), alesha-pro (maya-inkling-mini),
+  snailbrainx (inkling-2-mini-sm80), amoghmunikote, kate-land, scrameta, it-still-boots.
+- Foundational methods: WiSE-FT (Wortsman et al., arXiv:2109.01903),
+  Model Soups (Wortsman et al., arXiv:2203.05482), LoRA (Hu et al., arXiv:2106.09685),
+  Speculative Decoding (Leviathan et al., arXiv:2211.17192; Chen et al., arXiv:2302.01318),
+  SWA (Izmailov et al., arXiv:1803.05407), Recurloop (arXiv:2612.03907),
+  and 2DSD (SqueezeAILab / minseo25).
