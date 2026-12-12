@@ -99,7 +99,7 @@ photon-forge eval --url http://127.0.0.1:8000 --model my-model --tag run1 --out 
 ## Companion Repositories & Published Weights
 
 - **Inference engine (Rust + CUDA `sm_80`):** [`shanedertrain/inkling-cmp-engine`](https://github.com/shanedertrain/inkling-cmp-engine) (implements `--drafter-arch photon` Target-Anchored `PHOTON C=8` + native NVFP4/MXFP8 serving)
-- **TensorFold + FITQ CMP 170HX serving PR:** [`Morrowmake/Inkling-2-Mini-CMP-170HX-TensorFold#4`](https://github.com/Morrowmake/Inkling-2-Mini-CMP-170HX-TensorFold/pull/4) and upstream [`ashhart/TensorFold#7633`](https://github.com/ashhart/TensorFold/pull/7633), [`#7634`](https://github.com/ashhart/TensorFold/pull/7634)
+- **TensorFold + FITQ CMP 170HX serving PR:** [`Morrowmake/Inkling-2-Mini-CMP-170HX-TensorFold#4`](https://github.com/Morrowmake/Inkling-2-Mini-CMP-170HX-TensorFold/pull/4) and upstream [`ashhart/TensorFold#7633`](https://github.com/ashhart/TensorFold/pull/7633), [`#7634`](https://github.com/ashhart/TensorFold/pull/7634), [`#7643`](https://github.com/ashhart/TensorFold/pull/7643)
 - **Published Apache-2.0 Checkpoints:**
   - [`cambash23/Inkling-2-Mini-DFlash2-v103-5L-B16-WiSE70-BF16`](https://huggingface.co/cambash23/Inkling-2-Mini-DFlash2-v103-5L-B16-WiSE70-BF16) (`5L`, `block_size=16`, `945 MiB`, lossless)
   - [`cambash23/Inkling-2-Mini-FITQ-4.70bpw-v103-selfcalib`](https://huggingface.co/cambash23/Inkling-2-Mini-FITQ-4.70bpw-v103-selfcalib) (`4.70 bpw`, `15.907 GB`, built with `Morrowmake/fitq v1.0.3`)
